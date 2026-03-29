@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Nandani 🎂💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      text-align: center;
+      background: linear-gradient(135deg, #cc2b5e, #753a88, #d63031);
+      background-size: 400% 400%;
+      animation: bg 12s infinite;
+      color: white;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    @keyframes bg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 55px;
+      margin: 10px 0;
+      text-shadow: 0 0 15px rgba(255, 192, 203, 0.8);
+      color: #fff1f2;
+    }
+
+    h2 {
+      font-weight: 300;
+      font-size: 24px;
+      margin-top: 0;
+      color: #ffdce0;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      z-index: 10;
+    }
+
+    .active { display: flex; }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 30px;
+      border: none;
+      background: #fff;
+      color: #d63031;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(214, 48, 49, 0.5);
+      background: #fff1f2;
+    }
+
+    /* ❤️ Falling Hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #e84393;
+      animation: fall 5s linear;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* 🎂 Cake interaction */
+    .cake {
+      font-size: 120px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      filter: drop-shadow(0 0 10px pink);
+    }
+
+    .cut {
+      animation: cutAnim 1.2s forwards;
+    }
+
+    @keyframes cutAnim {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.6) rotate(15deg); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* 📖 Book interaction */
+    .book {
+      width: 280px;
+      height: 180px;
+      background: white;
+      color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 22px;
+      font-weight: bold;
+      transition: transform 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .book.open {
+      animation: openBook 1.2s forwards;
+    }
+
+    @keyframes openBook {
+      to { transform: rotateY(180deg) scale(1.3); opacity: 0; }
+    }
+
+    /* 📸 UPDATED: Romantic Rectangular Photo Frame */
+    img {
+      width: 280px; /* Thinner width for a portrait rectangle look */
+      height: 350px; /* Taller height */
+      object-fit: cover; /* Ensures the photo fits properly */
+      
+      /* Rectangle with curved corners */
+      border-radius: 20px; 
+      
+      /* Fancy Double white border */
+      border: 8px double #ffffff; 
+      
+      /* Romantic Glow Shadow (Pink/Red) */
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4), /* Depth */
+                  0 0 25px rgba(232, 67, 147, 0.9); /* Romantic glow */
+      
+      margin: 15px 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 🎆 Fireworks Canvas */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<canvas id="fire"></canvas>
+
+<div class="page active" id="p1">
+  <h1>🙏 Radhe Radhe 🙏</h1>
+  <h2>Nandani, I have something special for you...💖</h2>
+  <button onclick="next(2)">Start 🎂</button>
+</div>
+
+<div class="page" id="p2">
+  <h2>To my lovely</h2>
+  <h1>Nandani 💖</h1>
+  <h1>Happy Birthday! 🎂</h1>
+  <button onclick="next(3)">Next</button>
+</div>
+
+<div class="page" id="p3">
+  <h1>💖 You mean the world to me 💖</h1>
+  <h2>The most beautiful person...</h2>
+  <button onclick="next(4)">See More</button>
+</div>
+
+<div class="page" id="p4">
+  <h1>📸 Sweet Memories</h1>
+  <img id="slideshow" src="photo1.jpg" alt="Memory Photo">
+  <div>
+    <button id="nextPhotoBtn" onclick="nextPhoto()">Next Photo ➔</button>
+    <button id="nextPageBtn" style="display:none;" onclick="next(5)">Next</button>
+  </div>
+</div>
+
+<div class="page" id="p5">
+  <h1>🎂 Cut the Cake, Nandani!</h1>
+  <div class="cake" id="cake">🎂</div>
+</div>
+
+<div class="page" id="p6">
+  <h1>📖 Open the Book 💖</h1>
+  <div class="book" id="book">Happy Birthday Nandani</div>
+</div>
+
+<div class="page" id="p7">
+  <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+  <img src="photo4.jpg" alt="Final Photo">
+  <h1>My Nandani 💖</h1>
+</div>
+
+<script>
+const personName = "Nandani";
+
+// 📸 Photo Slideshow Logic
+let currentPhoto = 1;
+const totalPhotos = 3; // Number of photos on Page 4 (photo1.jpg, photo2.jpg, photo3.jpg)
+
+function nextPhoto() {
+  currentPhoto++;
+  if (currentPhoto <= totalPhotos) {
+    document.getElementById("slideshow").src = "photo" + currentPhoto + ".jpg";
+  }
+  
+  // When last photo is reached, hide "Next Photo" and show "Next" page button
+  if (currentPhoto === totalPhotos) {
+    document.getElementById("nextPhotoBtn").style.display = "none";
+    document.getElementById("nextPageBtn").style.display = "inline-block";
+  }
+}
+
+function next(n) {
+  let music = document.getElementById("music");
+  if (n === 2) {
+      // Start music on first interaction (Page 1 -> 2)
+      music.play().catch(e => console.log("Audio play blocked initially", e));
+  } else {
+      music.play();
+  }
+
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("p" + n).classList.add("active");
+
+  if (n === 7) {
+      startPage7Fireworks();
+  }
+}
+
+document.getElementById("cake").addEventListener("click", function(){
+  this.classList.add("cut");
+  setTimeout(() => {
+    next(6);
+  }, 1100);
+});
+
+document.getElementById("book").addEventListener("click", function(){
+  this.classList.add("open");
+  setTimeout(() => {
+    next(7);
+  }, 1100);
+});
+
+// Hearts Animation
+setInterval(() => {
+  let h = document.createElement("div");
+  h.innerHTML = "❤️";
+  h.className = "heart";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (18 + Math.random() * 25) + "px";
+  h.style.opacity = Math.random() * 0.6 + 0.4;
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}, 350);
+
+// 🎆 Optimized Fireworks Animation (Prevents lagging)
+const c = document.getElementById("fire");
+const ctx = c.getContext("2d");
+let cw, ch;
+
+function setCanvasSize() {
+  cw = window.innerWidth;
+  ch = window.innerHeight;
+  c.width = cw;
+  c.height = ch;
+}
+setCanvasSize();
+window.addEventListener('resize', setCanvasSize);
+
+const particles = [];
+let fireworksInterval;
+let fireworksActive = false;
+
+function Particle(x, y, color) {
+  this.x = x;
+  this.y = y;
+  this.vx = (Math.random() - 0.5) * 10;
+  this.vy = (Math.random() - 0.5) * 10 - 2;
+  this.radius = Math.random() * 2.5 + 1;
+  this.color = color;
+  this.alpha = 1;
+  this.gravity = 0.05; 
+  this.friction = 0.96;
+}
+
+Particle.prototype.draw = function() {
+  ctx.save();
+  ctx.globalAlpha = this.alpha;
+  ctx.beginPath();
+  ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+  ctx.fillStyle = this.color;
+  ctx.fill();
+  ctx.restore();
+};
+
+Particle.prototype.update = function() {
+  this.vx *= this.friction;
+  this.vy *= this.friction;
+  this.vy += this.gravity;
+  this.x += this.vx;
+  this.y += this.vy;
+  this.alpha -= 0.015; 
+};
+
+function createExplosion(x, y) {
+  // ⚡ Performance FIX: Limit max particles to prevent lagging/hanging
+  if (particles.length > 250) return; 
+
+  const particleCount = 40; 
+  const romanticColors = ['#ff4d4d', '#ff9a9e', '#e84393', '#fff1f2', '#ff6b6b'];
+  const color = romanticColors[Math.floor(Math.random() * romanticColors.length)];
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+}
+
+function startPage7Fireworks() {
+  if (!fireworksActive) {
+      fireworksActive = true;
+      createExplosion(cw / 2, ch / 3);
+      fireworksInterval = setInterval(() => {
+          createExplosion(Math.random() * cw, Math.random() * ch * 0.7);
+      }, 800); 
+  }
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.2)'; // Clear trail faster
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.globalCompositeOperation = 'lighter';
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    particles[i].update();
+    particles[i].draw();
+    if (particles[i].alpha <= 0) {
+      particles.splice(i, 1);
+    }
+  }
+}
+animate();
+</script>
+
+</body>
+</html>
